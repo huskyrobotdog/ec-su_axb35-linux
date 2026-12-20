@@ -113,6 +113,16 @@ GRUB_CMDLINE_LINUX_DEFAULT="ipv6.disable=1 ttm.pages_limit=27000000 ttm.page_poo
 # 关闭nvme省电模式: nvme_core.default_ps_max_latency_us=0
 # 稳定配置: amdgpu.cwsr_enable=0 amd_iommu=off apparmor=0
 # 稳定配置-2: amdgpu.cwsr_enable=0 amd_iommu=off apparmor=0 cpufreq.default_governor=performance processor.max_cstate=5 ipv6.disable=1
+
+# 禁用 NVMe 深度省电，防止硬盘“睡死”
+nvme_core.default_ps_max_latency_us=0
+
+# IOMMU 策略调整：用 iommu=pt 替代 amd_iommu=off
+iommu=pt
+
+# 可选的增强稳定性参数
+amdgpu.runpm=0          # 禁止 AMD GPU 运行时电源管理，防止唤醒问题[reference:3]
+pcie_aspm=off           # 关闭 PCIe 主动状态电源管理，进一步防止链路掉电
 ```
 
 
